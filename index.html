@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Forms 3.0GReeker HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<form action="script.php" method="POST" onsubmit="return validateForm()">
+    <label>Διεύθυνση e-mail</label><br>
+    <input type="email" name="email" id="email" placeholder="e-mail Address" required>
+
+    <label>Κωδικός</label><br>
+    <input type="password" name="password" id="password" placeholder="Password" required>
+
+    <div class="error" id="errorMsg"></div>
+
+    <input type="submit" value="Connect 3.0">
+</form>
+
+<script>
+function validateForm() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let errorMsg = document.getElementById("errorMsg");
+
+    if (password.length < 6) {
+        errorMsg.textContent = "Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες.";
+        return false;
+    }
+
+    errorMsg.textContent = "";
+    return true;
+}
+</script>
+
+</body>
+</html>
